@@ -8,8 +8,8 @@
  */
 export const isFreeModel = (model) => model?.pricing?.free === true;
 
-/** The free model Start free chooses when there is no free one in use: a fast one when it is listed. */
-export const PREFERRED_FREE = 'glm-5.3-flash';
+/** The free model Start free chooses when there is no free one in use: Ergo, the fast default (owner, 2026-12-02). */
+export const PREFERRED_FREE = 'ergo';
 
 /** The free model to use: PREFERRED_FREE when listed, else the first free one, never an uncensored one; or null. */
 export function freeModelChoice(models) {

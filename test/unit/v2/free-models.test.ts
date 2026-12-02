@@ -92,11 +92,12 @@ describe('opening a balance with an invite', () => {
 });
 
 describe('Start free: which free model, and when the card shows', () => {
-  it('chooses glm-5.3-flash when listed, else the first free model, never an uncensored or paid one', () => {
+  it('chooses ergo when listed, else the first free model, never an uncensored or paid one', () => {
     const f = (id: string, extra: any = {}) => ({ ...free, id, ...extra });
-    expect(PRICE.PREFERRED_FREE).toBe('glm-5.3-flash');
-    expect(PRICE.freeModelChoice([paid, f('kimi-k3'), f('glm-5.3-flash')])?.id).toBe('glm-5.3-flash');
-    expect(PRICE.freeModelChoice([paid, f('glm-5.3-flash', { uncensored: true }), f('kimi-k3')])?.id).toBe('kimi-k3');
+    expect(PRICE.PREFERRED_FREE).toBe('ergo');
+    expect(PRICE.freeModelChoice([paid, f('kimi-k3'), f('glm-5.3-flash'), f('ergo')])?.id).toBe('ergo');
+    expect(PRICE.freeModelChoice([paid, f('kimi-k3'), f('glm-5.3-flash')])?.id).toBe('kimi-k3');
+    expect(PRICE.freeModelChoice([paid, f('ergo', { uncensored: true }), f('kimi-k3')])?.id).toBe('kimi-k3');
     expect(PRICE.freeModelChoice([paid])).toBeNull();
     expect(PRICE.freeModelChoice(null)).toBeNull();
   });
