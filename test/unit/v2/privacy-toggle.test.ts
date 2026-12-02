@@ -22,7 +22,7 @@ const smallTwin = priv('tinfoil/small-twin', 0.2, 0.8);
 const paid = std('mock-echo', usd(0.1, 0.4));
 const pricey = std('mock-pricey', usd(1, 4));
 const plainFree = std('plain-free', FREE);
-const fastFree = std('glm-5.3-flash', FREE, { speed: 'fast' });
+const fastFree = std('ergo', FREE, { speed: 'fast' });
 const wild = std('mock-uncensored', FREE, { uncensored: true });
 // The engine's order: the pricier ones first, so "cheapest" is never just the first listed.
 const ALL = [wild, big, pricey, small, smallTwin, paid, plainFree, fastFree];
@@ -46,12 +46,12 @@ describe('the Private chip: which model one tap chooses', () => {
 
   it('a remembered model the engine no longer lists falls back to the default of its kind', () => {
     expect(to(true, [big, small], { lastPrivate: 'tinfoil/gone' }).model.id).toBe('tinfoil/small');
-    expect(to(false, ALL, { lastStandard: 'gone-model' }).model.id).toBe('glm-5.3-flash');
+    expect(to(false, ALL, { lastStandard: 'gone-model' }).model.id).toBe('ergo');
   });
 
   it('to Standard: the last Standard one chosen, else the free default (the fast one first), else the cheapest', () => {
     expect(to(false, ALL, { lastStandard: 'mock-pricey' }).model.id).toBe('mock-pricey');
-    expect(to(false).model.id).toBe('glm-5.3-flash');
+    expect(to(false).model.id).toBe('ergo');
     expect(to(false, [paid, plainFree]).model.id).toBe('plain-free');
     expect(to(false, [pricey, paid, big]).model.id).toBe('mock-echo');
   });

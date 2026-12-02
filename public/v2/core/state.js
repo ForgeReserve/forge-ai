@@ -1,6 +1,6 @@
 // Shared app state and the rules that read it. Pure helpers are exported for tests; the store itself
 // is a small object with subscribe(), so screens repaint when the balance or the conversation changes.
-import { freeModelChoice, perQuestion } from './price.js';
+import { freeModelChoice, perQuestion, PREFERRED_FREE } from './price.js';
 
 /** The balance key v1 uses on this origin. v2 reads and writes the same key, so a v1 balance carries over. */
 export const KEY_STORE = 'forge.balanceKey';
@@ -88,7 +88,7 @@ export function modelGroups(models, settings, isFree = (m) => !!m?.pricing?.free
  * the free ones first (they cost nothing), never the one in use. null when Private only (or the list)
  * leaves none.
  */
-export function fastPick(models, settings, { current = null, isFree = (m) => !!m?.pricing?.free, paid = false, prefer = 'glm-5.3-flash' } = {}) {
+export function fastPick(models, settings, { current = null, isFree = (m) => !!m?.pricing?.free, paid = false, prefer = PREFERRED_FREE } = {}) {
   const fast = visibleModels(models, settings).filter((m) => m.speed === 'fast' && m.id !== current?.id);
   return fast.find((m) => m.id === prefer && isFree(m)) ?? fast.find(isFree) ?? (paid ? fast[0] : null) ?? null;
 }

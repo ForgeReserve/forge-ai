@@ -93,6 +93,17 @@
       "uncensored": true
     },
     {
+      "id": "ergo",
+      "supplier": "tokenfactory",
+      "upstream": "ergo",
+      "pricing": "free",
+      "free_reason": "Token Factory beta: no charge to Forge (owner, 2026-11-15)",
+      "max_output_tokens": 8192,
+      "uncensored": false,
+      "context_length": 917504,
+      "speed": "fast"
+    },
+    {
       "id": "qwen3.8-27b",
       "supplier": "tokenfactory",
       "upstream": "qwen3.8-27b",

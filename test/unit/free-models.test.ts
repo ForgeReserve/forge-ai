@@ -322,7 +322,7 @@ describe('the catalog', () => {
     const raw = JSON.parse(readFileSync('config/models.json', 'utf8'));
     const c = loadConfig({ TOKENFACTORY_API_KEY: 'x', TINFOIL_API_KEY: 'x', FORGE_FOREIGN_DISCOVERY_RELAYS: '' } as NodeJS.ProcessEnv, raw);
     const tf = c.catalog.models.filter((m) => m.supplier === 'tokenfactory');
-    expect(tf.length).toBe(11); // minimax-m3.1-flash and nemotron-3-super left Token Factory on 2026-11-15
+    expect(tf.length).toBe(12); // minimax-m3.1-flash and nemotron-3-super left Token Factory on 2026-11-15; ergo joined on 2026-12-02
     for (const m of tf) {
       expect(m.pricing).toBe('free');
       expect(m.free_reason).toMatch(/Token Factory beta/);
@@ -355,11 +355,11 @@ describe('the catalog', () => {
 // private (Tinfoil) ones are all fast, and the free Standard Kimi K3.1 Pro is slow while its private twin is fast.
 describe('speed marks in config/models.json and /v1/models', () => {
   const raw = JSON.parse(readFileSync('config/models.json', 'utf8'));
-  it('lists GLM 5.3 Flash first among the free models, so it is the one a new phone lands on', () => {
-    // The fast free model leads the list (owner, 2026-11-17: GLM 5.3 took 5 to 11 s to its first words where
-    // Flash took 2.5 s). Start free chooses it by name (core/price.js PREFERRED_FREE); the list agrees.
+  it('lists Ergo first among the free models, so it is the one a new phone lands on', () => {
+    // The default free model leads the list (owner, 2026-12-02: Ergo is the default; before it GLM 5.3 Flash,
+    // chosen 2026-11-17 for speed). Start free chooses it by name (core/price.js PREFERRED_FREE); the list agrees.
     const free = raw.models.filter((m: any) => m.pricing === 'free' && !/uncensored|abliterated/.test(m.id));
-    expect(free[0].id).toBe('glm-5.3-flash');
+    expect(free[0].id).toBe('ergo');
   });
   it('marks the free models fast or slow, and every private model fast', () => {
     const speed = Object.fromEntries(raw.models.map((m: any) => [m.id, m.speed ?? null]));
@@ -375,6 +375,7 @@ describe('speed marks in config/models.json and /v1/models', () => {
       'deepseek-v4.1-flash-1017-uncensored-fp8': 'slow',
       'qwen3.8-27b': 'slow',
       'nemotron-3.5-lightning': null,
+      ergo: 'fast',
     });
     for (const m of raw.models.filter((x: any) => x.supplier === 'tinfoil')) expect(m.speed, m.id).toBe('fast');
     expect(speed['tinfoil/kimi-k3-1-pro']).toBe('fast');
