@@ -322,7 +322,7 @@ describe('the catalog', () => {
     const raw = JSON.parse(readFileSync('config/models.json', 'utf8'));
     const c = loadConfig({ TOKENFACTORY_API_KEY: 'x', TINFOIL_API_KEY: 'x', FORGE_FOREIGN_DISCOVERY_RELAYS: '' } as NodeJS.ProcessEnv, raw);
     const tf = c.catalog.models.filter((m) => m.supplier === 'tokenfactory');
-    expect(tf.length).toBe(11); // minimax-m3.1-flash and nemotron-3-super left Token Factory on 2026-11-15
+    expect(tf.length).toBe(12); // minimax-m3.1-flash and nemotron-3-super left Token Factory on 2026-11-15; ergo joined on 2026-12-02
     for (const m of tf) {
       expect(m.pricing).toBe('free');
       expect(m.free_reason).toMatch(/Token Factory beta/);
@@ -375,6 +375,7 @@ describe('speed marks in config/models.json and /v1/models', () => {
       'deepseek-v4.1-flash-1017-uncensored-fp8': 'slow',
       'qwen3.8-27b': 'slow',
       'nemotron-3.5-lightning': null,
+      ergo: 'fast',
     });
     for (const m of raw.models.filter((x: any) => x.supplier === 'tinfoil')) expect(m.speed, m.id).toBe('fast');
     expect(speed['tinfoil/kimi-k3-1-pro']).toBe('fast');

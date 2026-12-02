@@ -169,6 +169,17 @@
       "context_length": 917504
     },
     {
+      "id": "ergo",
+      "supplier": "tokenfactory",
+      "upstream": "ergo",
+      "pricing": "free",
+      "free_reason": "Token Factory beta: no charge to Forge (owner, 2026-11-15)",
+      "max_output_tokens": 8192,
+      "uncensored": false,
+      "context_length": 917504,
+      "speed": "fast"
+    },
+    {
       "id": "glm-5.3-uncensored-fp8",
       "supplier": "tokenfactory",
       "upstream": "glm-5.3-uncensored-fp8",
