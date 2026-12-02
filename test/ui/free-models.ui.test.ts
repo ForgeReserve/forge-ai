@@ -27,7 +27,7 @@ beforeAll(async () => {
       c.suppliers.freebie = { type: 'mock', tier: 'standard' };
       c.models.push({ id: 'free-echo', name: 'Free Echo', supplier: 'freebie', upstream: 'mock-echo', pricing: 'free', free_reason: 'ui test', max_output_tokens: 256 });
       // The fast free model Start free prefers (core/price.js PREFERRED_FREE), listed after the other.
-      c.models.push({ id: 'glm-5.3-flash', name: 'GLM Flash', supplier: 'freebie', upstream: 'mock-echo', pricing: 'free', free_reason: 'ui test', max_output_tokens: 256 });
+      c.models.push({ id: 'ergo', name: 'Ergo', supplier: 'freebie', upstream: 'mock-echo', pricing: 'free', free_reason: 'ui test', max_output_tokens: 256 });
     },
   });
   browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -208,7 +208,7 @@ describe('Start free on the first run', () => {
     await page.waitForSelector('[data-screen=home]');
     expect(await page.evaluate(() => location.hash)).toBe('#/');
     expect(await page.evaluate(() => localStorage.getItem('forge2.firstRun'))).toBe('done');
-    await expect.poll(() => page.textContent('#toast')).toBe('Private only is off now. You are using GLM Flash, a free model.');
+    await expect.poll(() => page.textContent('#toast')).toBe('Private only is off now. You are using Ergo, a free model.');
     await shot(page, '5-home-after-start-free.png', SHOTS_LAST);
 
     // The balance is $0 and real: a free model answers on it, a paid one is refused for funds.
@@ -219,7 +219,7 @@ describe('Start free on the first run', () => {
     expect((await ask('free-echo')).status).toBe(200);
     expect((await ask('mock-echo')).status).toBe(402);
 
-    // Type shows Free on GLM Flash and sends at $0, with no funds notice.
+    // Type shows Free on Ergo and sends at $0, with no funds notice.
     await page.goto(`${g.url}/v2/#/type`);
     await page.waitForSelector('[data-screen=type]');
     await page.fill('#question', 'Hello?');
@@ -228,7 +228,7 @@ describe('Start free on the first run', () => {
     await page.click('#sendBtn');
     await page.waitForSelector('#copyBtn', { timeout: 20_000 });
     expect(await page.textContent('#answerNote')).toBe('That was free.');
-    expect(g.deps.db.prepare("SELECT charged_msub FROM requests WHERE model = 'glm-5.3-flash'").all()).toEqual([{ charged_msub: 0 }]);
+    expect(g.deps.db.prepare("SELECT charged_msub FROM requests WHERE model = 'ergo'").all()).toEqual([{ charged_msub: 0 }]);
     expect(await privateOnly(page)).toBe('false');
 
     // Opened again from More with the key: the switch shows Off, and the round button is Start again.
@@ -499,10 +499,10 @@ describe('Start free and the funds notice', () => {
     await page.waitForSelector('#noticeFreeBtn');
     expect(await page.isDisabled('#sendBtn')).toBe(true);
 
-    // Use free models: Private only goes off, GLM Flash is chosen, and the question is free.
+    // Use free models: Private only goes off, Ergo is chosen, and the question is free.
     await page.click('#noticeFreeBtn');
     await page.click('#typeUseFree');
-    await expect.poll(() => page.textContent('#toast')).toBe('Private only is off now. You are using GLM Flash, a free model.');
+    await expect.poll(() => page.textContent('#toast')).toBe('Private only is off now. You are using Ergo, a free model.');
     await expect.poll(() => page.isVisible('#typeNotice')).toBe(false);
     await page.fill('#question', 'Is this free?');
     expect(await page.textContent('#priceLine')).toBe('PriceFree');
@@ -528,7 +528,7 @@ describe('Start free and the funds notice', () => {
     await page.goto(`${g.url}/v2/#/type`);
     await page.waitForSelector('#noticeFreeBtn');
     await page.click('#noticeFreeBtn');
-    await expect.poll(() => page.textContent('#toast')).toBe('Using GLM Flash, a free model.');
+    await expect.poll(() => page.textContent('#toast')).toBe('Using Ergo, a free model.');
     expect(await page.locator('#typeFreeAsk').count()).toBe(0);
     await expect.poll(() => page.isVisible('#typeNotice')).toBe(false);
     await ctx.close();
